@@ -25,15 +25,12 @@ Requirements
 
 Install using Go
 ```bash
-go install https://github.com/Bey297/crawler.git@latest
+go install https://github.com/Bey297/crawler@latest
 ```
-Build directly from GitHub
-
-go build github.com/USERNAME/REPOSITORY
-
-To build an executable with a custom name:
-
-go build -o bey-crawler github.com/USERNAME/REPOSITORY
+atau
+```bash
+go build https://github.com/Bey297/crawler
+```
 
 Run
 
