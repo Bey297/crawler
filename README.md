@@ -25,11 +25,11 @@ Requirements
 
 Install using Go
 ```bash
-go install https://github.com/Bey297/crawler@latest
+go install github.com/Bey297/crawler@latest
 ```
 atau
 ```bash
-go build https://github.com/Bey297/crawler
+go build github.com/Bey297/crawler
 ```
 
 Run
