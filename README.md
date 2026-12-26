@@ -24,9 +24,9 @@ Requirements
 - Git (optional).
 
 Install using Go
-
-go install github.com/USERNAME/REPOSITORY@latest
-
+'''bash
+go install https://github.com/Bey297/crawler.git/@latest
+'''
 Build directly from GitHub
 
 go build github.com/USERNAME/REPOSITORY
