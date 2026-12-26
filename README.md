@@ -27,10 +27,6 @@ Install using Go
 ```bash
 go install github.com/Bey297/crawler@latest
 ```
-atau
-```bash
-go build github.com/Bey297/crawler
-```
 
 Run
 
