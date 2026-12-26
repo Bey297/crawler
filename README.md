@@ -24,7 +24,7 @@ Requirements
 - Git (optional).
 
 Install using Go
-'''bash
+bash'''
 go install https://github.com/Bey297/crawler.git/@latest
 '''
 Build directly from GitHub
