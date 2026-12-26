@@ -24,9 +24,9 @@ Requirements
 - Git (optional).
 
 Install using Go
-bash'''
-go install https://github.com/Bey297/crawler.git/@latest
-'''
+```bash
+go install https://github.com/Bey297/crawler.git@latest
+```
 Build directly from GitHub
 
 go build github.com/USERNAME/REPOSITORY
@@ -47,57 +47,37 @@ Basic Usage
 
 Crawl a single target:
 
-crawler -u https://example.com
-
-You can also use:
-
-crawler --url https://example.com
-
-Load Multiple Targets
-
-Create a text file containing URLs:
-
-targets.txt
-
-https://example.com
-https://testphp.vulnweb.com
-https://demo.testfire.net
-
-Run:
+crawler -u target
 
 crawler -l targets.txt
 
-Or:
-
-crawler --list targets.txt
-
 You can also combine a single target with a URL list:
 
-crawler -u https://example.com -l targets.txt
+crawler -u target -l targets.txt
 
 Crawl Depth
 
 Control how deep the crawler follows discovered links.
 
-crawler -u https://example.com -d 3
+crawler -u target -d 3
 
 Default: "3"
 
 Equivalent long option:
 
-crawler -u https://example.com --depth 5
+crawler -u target --depth 5
 
 Workers
 
 Set the number of concurrent workers.
 
-crawler -u https://example.com -w 20
+crawler -u target -w 20
 
 Default: "20"
 
 Example with 50 workers:
 
-crawler -u https://example.com --workers 50
+crawler -u target --workers 50
 
 Maximum: "100"
 
@@ -105,7 +85,7 @@ Request Timeout
 
 Set the HTTP request timeout in seconds.
 
-crawler -u https://example.com -t 15
+crawler -u target -t 15
 
 Default: "10" seconds.
 
@@ -115,7 +95,7 @@ Strict Host
 
 Restrict crawling to the initial target hostname.
 
-crawler -u https://example.com --strict-host
+crawler -u target --strict-host
 
 By default, the crawler can follow links to other hostnames.
 
@@ -123,11 +103,11 @@ Output File
 
 Save discovered URLs to a text file.
 
-crawler -u https://example.com -o results.txt
+crawler -u target -o results.txt
 
 Long option:
 
-crawler -u https://example.com --output results.txt
+crawler -u target --output results.txt
 
 The output file contains one URL per line.
 
@@ -141,33 +121,35 @@ BEBEY Crawler supports several URL filtering modes.
 
 Find URLs containing query parameters.
 
-crawler -u https://example.com -m all
+crawler -u target -m all
 
 2. SQL Injection (SQLi)
 
 Find URLs containing potential SQLi-related parameter names.
 
-crawler -u https://example.com -m sqli
+crawler -u target -m sqli
 
 Examples of candidate parameters:
-
-?id=
-?pid=
-?uid=
-?product=
-?category=
-?page=
-?order=
+```python
+?id=    
+?pid= 
+?uid= 
+?product= 
+?category= 
+?page= 
+?order= 
 ?sort=
+```
+
 
 3. Cross-Site Scripting (XSS)
 
 Find URLs containing potential XSS-related parameter names.
 
-crawler -u https://example.com -m xss
+crawler -u target -m xss
 
 Examples:
-
+```python
 ?q=
 ?search=
 ?name=
@@ -176,15 +158,16 @@ Examples:
 ?html=
 ?redirect=
 ?callback=
+```
 
 4. Broken Access Control (BAC / IDOR)
 
 Find URLs containing potential BAC/IDOR-related parameter names.
 
-crawler -u https://example.com -m bac
+crawler -u target -m bac
 
 Examples:
-
+```python
 ?id=
 ?user_id=
 ?account_id=
@@ -192,15 +175,16 @@ Examples:
 ?invoice=
 ?file_id=
 ?profile=
+```
 
 5. Server-Side Request Forgery (SSRF)
 
 Find URLs containing potential SSRF-related parameter names.
 
-crawler -u https://example.com -m ssrf
+crawler -u target -m ssrf
 
 Examples:
-
+```python
 ?url=
 ?uri=
 ?redirect=
@@ -209,6 +193,7 @@ Examples:
 ?proxy=
 ?webhook=
 ?image_url=
+```
 
 Important: These modes only identify candidate URLs based on parameter names. They do not perform vulnerability testing or confirm that a vulnerability exists.
 
@@ -216,15 +201,15 @@ Advanced Examples
 
 SQLi URLs with Output
 
-crawler -u https://example.com -m sqli -o sqli.txt
+crawler -u target -m sqli -o sqli.txt
 
 XSS URLs with Custom Workers
 
-bey-crawler -u https://example.com -m xss -w 30 -d 5
+bey-crawler -u target -m xss -w 30 -d 5
 
 SSRF with Strict Host
 
-crawler -u https://example.com -m ssrf --strict-host
+crawler -u target -m ssrf --strict-host
 
 Multiple Targets with Custom Configuration
 
@@ -232,7 +217,7 @@ crawler -l targets.txt -w 30 -d 4 -t 15 -o results.txt
 
 Combine Multiple Options
 
-crawler -u https://example.com \
+crawler -u target \
     -d 5 \
     -w 30 \
     -t 15 \
@@ -254,13 +239,13 @@ Option| Description| Default
 "-h, --help"| Display help information| -
 
 Output Example
-
+```python
 https://example.com/
 https://example.com/products?id=1
 https://example.com/search?q=test
 https://example.com/user?id=10
 https://example.com/page?url=https://example.org
-
+```
 How It Works
 
 1. Accepts a target URL or a list of URLs.
